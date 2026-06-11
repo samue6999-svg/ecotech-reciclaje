@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoTech - Reciclaje Inteligente</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#e8f5e9;
+    margin:20px;
+}
+
+h1,h2{
+    text-align:center;
+    color:#2e7d32;
+}
+
+.seccion{
+    background:white;
+    padding:15px;
+    margin:15px 0;
+    border-radius:10px;
+    box-shadow:0 0 5px gray;
+}
+
+input{
+    width:70%;
+    padding:10px;
+}
+
+button{
+    padding:10px;
+    background:#2e7d32;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+    margin:3px;
+}
+
+button:hover{
+    background:#1b5e20;
+}
+
+#resultado{
+    margin-top:15px;
+    padding:10px;
+    background:#f1f8e9;
+    border-radius:5px;
+}
+
+.progress{
+    width:100%;
+    background:#ddd;
+    border-radius:20px;
+}
+
+.progress-bar{
+    height:25px;
+    width:0%;
+    background:#4caf50;
+    border-radius:20px;
+    text-align:center;
+    color:white;
+    line-height:25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>♻ EcoTech: Reciclaje Inteligente</h1>
+
+<div class="seccion">
+<h2>📋 Índice</h2>
+<ol>
+<li>Clasificador de residuos</li>
+<li>Contenedores de reciclaje</li>
+<li>EcoPuntos y niveles</li>
+<li>Quiz interactivo</li>
+<li>Impacto ambiental</li>
+</ol>
+</div>
+
+<div class="seccion">
+
+<h2>🗑 Clasificador de Residuos</h2>
+
+<input type="text" id="objeto"
+placeholder="Ejemplo: botella de plástico">
+
+<button onclick="buscar()">Clasificar</button>
+
+<div id="resultado"></div>
+
+</div>
+
+<div class="seccion">
+
+<h2>🏆 EcoPuntos</h2>
+
+<p>Residuos clasificados:
+<span id="contador">0</span></p>
+
+<p>Puntos:
+<span id="puntos">0</span></p>
+
+<p>Nivel:
+<span id="nivel">Principiante</span></p>
+
+<div class="progress">
+<div class="progress-bar" id="barra">0%</div>
+</div>
+
+</div>
+
+<div class="seccion">
+
+<h2>🎮 Quiz de Reciclaje</h2>
+
+<p id="pregunta"></p>
+
+<button onclick="responder('papel')">
+🟦 Papel
+</button>
+
+<button onclick="responder('plastico')">
+🟨 Plástico
+</button>
+
+<button onclick="responder('vidrio')">
+🟩 Vidrio
+</button>
+
+<button onclick="responder('metal')">
+🟥 Metal
+</button>
+
+<button onclick="responder('organico')">
+🟫 Orgánico
+</button>
+
+<p id="resultadoQuiz"></p>
+
+<p>Puntaje:
+<span id="puntajeQuiz">0</span>/10</p>
+
+</div>
+
+<div class="seccion">
+
+<h2>🌎 Impacto Ambiental</h2>
+
+<ul>
+<li>Reciclar papel ayuda a reducir la tala de árboles.</li>
+<li>El vidrio puede reciclarse muchas veces sin perder calidad.</li>
+<li>Reciclar aluminio ahorra energía.</li>
+<li>Los residuos orgánicos pueden convertirse en composta.</li>
+<li>Las pilas deben desecharse en centros especiales.</li>
+</ul>
+
+</div>
+
+<script>
+
+let contador = 0;
+let puntos = 0;
+
+function buscar(){
+
+let objeto =
+document.getElementById("objeto")
+.value.toLowerCase();
+
+let contenedor="";
+let descripcion="";
+
+if(objeto.includes("papel") ||
+objeto.includes("carton") ||
+objeto.includes("cuaderno") ||
+objeto.includes("revista")){
+
+contenedor="🟦 Papel y Cartón";
+descripcion="Aquí se depositan hojas, cajas y cuadernos.";
+
+}
+
+else if(objeto.includes("plastico") ||
+objeto.includes("botella") ||
+objeto.includes("pet") ||
+objeto.includes("bolsa")){
+
+contenedor="🟨 Plásticos";
+descripcion="Botellas y envases reciclables.";
+
+}
+
+else if(objeto.includes("vidrio") ||
+objeto.includes("frasco")){
+
+contenedor="🟩 Vidrio";
+descripcion="Botellas y recipientes de vidrio.";
+
+}
+
+else if(objeto.includes("lata") ||
+objeto.includes("metal") ||
+objeto.includes("aluminio")){
+
+contenedor="🟥 Metales";
+descripcion="Latas y objetos metálicos.";
+
+}
+
+else if(objeto.includes("ropa") ||
+objeto.includes("toalla") ||
+objeto.includes("sabana")){
+
+contenedor="🟪 Textiles";
+descripcion="Ropa y telas reutilizables.";
+
+}
+
+else if(objeto.includes("telefono") ||
+objeto.includes("celular") ||
+objeto.includes("computadora") ||
+objeto.includes("pila")){
+
+contenedor="⚫ Electrónicos";
+descripcion="Requieren tratamiento especial.";
+
+}
+
+else if(objeto.includes("fruta") ||
+objeto.includes("verdura") ||
+objeto.includes("comida")){
+
+contenedor="🟫 Orgánicos";
+descripcion="Pueden transformarse en composta.";
+
+}
+
+else{
+
+contenedor="⬜ No reciclable";
+descripcion="Debe desecharse adecuadamente.";
+
+}
+
+contador++;
+puntos += 10;
+
+let porcentaje = puntos;
+
+if(porcentaje > 100){
+porcentaje = 100;
+}
+
+let nivel = "Principiante";
+
+if(puntos >= 30){
+nivel = "🌱 Aprendiz Verde";
+}
+
+if(puntos >= 60){
+nivel = "♻ Reciclador";
+}
+
+if(puntos >= 90){
+nivel = "🏆 Guardián del Planeta";
+}
+
+document.getElementById("contador").innerHTML = contador;
+document.getElementById("puntos").innerHTML = puntos;
+document.getElementById("nivel").innerHTML = nivel;
+
+document.getElementById("barra").style.width =
+porcentaje + "%";
+
+document.getElementById("barra").innerHTML =
+porcentaje + "%";
+
+document.getElementById("resultado").innerHTML =
+"<h3>" + contenedor + "</h3>" +
+"<p>" + descripcion + "</p>";
+
+}
+
+/* QUIZ */
+
+const preguntas = [
+
+{texto:"¿Dónde va una revista?", correcta:"papel"},
+{texto:"¿Dónde va una botella PET?", correcta:"plastico"},
+{texto:"¿Dónde va una lata?", correcta:"metal"},
+{texto:"¿Dónde va una botella de vidrio?", correcta:"vidrio"},
+{texto:"¿Dónde van restos de frutas?", correcta:"organico"},
+{texto:"¿Dónde va una caja de cartón?", correcta:"papel"},
+{texto:"¿Dónde va una bolsa plástica?", correcta:"plastico"},
+{texto:"¿Dónde va un frasco?", correcta:"vidrio"},
+{texto:"¿Dónde va una lata de aluminio?", correcta:"metal"},
+{texto:"¿Dónde van cáscaras de verduras?", correcta:"organico"}
+
+];
+
+let preguntaActual = 0;
+let puntajeQuiz = 0;
+
+function cargarPregunta(){
+
+if(preguntaActual < preguntas.length){
+
+document.getElementById("pregunta").innerHTML =
+preguntas[preguntaActual].texto;
+
+}else{
+
+document.getElementById("pregunta").innerHTML =
+"🎉 Cuestionario terminado";
+
+document.getElementById("resultadoQuiz").innerHTML =
+"Resultado final: " +
+puntajeQuiz + "/10";
+
+}
+
+}
+
+function responder(opcion){
+
+if(preguntaActual >= preguntas.length){
+return;
+}
+
+if(opcion ==
+preguntas[preguntaActual].correcta){
+
+puntajeQuiz++;
+
+document.getElementById("resultadoQuiz")
+.innerHTML = "✅ Correcto";
+
+}else{
+
+document.getElementById("resultadoQuiz")
+.innerHTML = "❌ Incorrecto";
+
+}
+
+document.getElementById("puntajeQuiz")
+.innerHTML = puntajeQuiz;
+
+preguntaActual++;
+
+cargarPregunta();
+
+}
+
+cargarPregunta();
+
+</script>
+
+</body>
+</html>
